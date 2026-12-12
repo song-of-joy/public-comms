@@ -1,10 +1,12 @@
 # Greensville Premises: Water System Explained
 
-*Companion to the diagram "Greensville Water Layout.svg" (draft v13). All volumes are in litres (L). 1 lakh = 1,00,000 L.*
+[VIEW COMPLETE SYSTEM DIAGRAM HERE](gv-water.svg)
 
 ---
 
 ## 1. The big picture
+
+
 
 Greensville has three housing societies sharing one premises:
 
