@@ -136,7 +136,6 @@ nav.jump a.home{color:var(--accent);border-color:var(--accent)}
     <li><a href="#day">A typical day</a></li>
     <li><a href="#tankers">Why SOJ orders tankers</a></li>
     <li><a href="#reference">Quick reference</a></li>
-    <li><a href="#open">Open points</a></li>
   </ul>
 </nav>
 
@@ -180,7 +179,7 @@ nav.jump a.home{color:var(--accent);border-color:var(--accent)}
   <div class="grid">
     <div class="f"><h3>On-premises borewell (shared)</h3><ul class="d">
       <li>It is the <b>only source of raw (untreated) water</b>.</li>
-      <li>It runs 24×7. Output depends on the day:<ul class="d">
+      <li>It runs 24×7, stopping automatically only when the raw tank is full (see <a href="#core">section 03</a>). Output depends on the day:<ul class="d">
         <li><b>Good day:</b> about 4,00,000 L</li>
         <li><b>Medium day:</b> about 3,00,000 L. This already puts all three societies under pressure.</li>
         <li><b>Bad day:</b> about 2,00,000 L</li>
@@ -214,7 +213,7 @@ nav.jump a.home{color:var(--accent);border-color:var(--accent)}
     <div class="f"><h3>How the raw tank and fire tanks connect</h3><ul class="d">
       <li>The raw tank and the fire tanks share a common wall with an <b>opening at the top</b>.</li>
       <li>When the raw tank is full, extra borewell water <b>spills over the wall into the fire tanks</b>. That's how the fire tanks stay topped up.</li>
-      <li>When both the raw tank and the fire tanks are full, the borewell is stopped.</li>
+      <li>When both the raw tank and the fire tanks are full, the borewell <b>stops automatically</b>. This rarely happens: the borewell does not supply enough for all three societies to draw, so the raw tank seldom fills. It fills only on days when PMC supply is far above sufficient.</li>
       <li>Fire-tank water is <b>never used for daily needs</b>. Its level is kept constant as a fire reserve.</li>
     </ul></div>
     <div class="f"><h3>How the raw water is shared: by time, not by volume</h3><ul class="d">
@@ -248,7 +247,8 @@ nav.jump a.home{color:var(--accent);border-color:var(--accent)}
     </ul><p class="meta">SV's strength is PMC. On an average day, PMC alone meets its entire demand.</p></div>
     <div class="f"><h3>SOJ (240 flats): the weak link</h3><ul class="d">
       <li><b>Treatment:</b> WTP, 7,000 LPH, the smallest plant</li>
-      <li><b>Raw-to-treated bypass:</b> 13,000 LPH, used only when the raw water level is too low for the WTP. The WTP and the bypass never run together.</li>
+      <li><b>Raw-to-treated bypass:</b> 13,000 LPH. It skips the WTP and draws raw water straight into the treated tank. The WTP and the bypass never run together.</li>
+      <li><b>When each runs:</b> when there is enough raw water, SOJ runs only the WTP, because it always prefers treated water. When the raw level (borewell supply) is low, SOJ switches to the bypass to draw as much as it can within its limited time share.</li>
       <li><b>Treated UG tank:</b> 1,20,000 L</li>
       <li><b>PMC:</b> 65,000 L/day avg, only about half of what SOJ needs</li>
       <li><b>Overhead tanks:</b> 4 tanks, each 15,000 L domestic + 15,000 L fire</li>
@@ -281,19 +281,21 @@ nav.jump a.home{color:var(--accent);border-color:var(--accent)}
   <p class="note">SOJ needs 1,20,000 L a day but has only two regular sources:</p>
   <ul class="d">
     <li><b>PMC:</b> about 65,000 L on an average day, and zero during the weekly cut</li>
-    <li><b>Raw water in its 4 hours:</b> at most 13,000 LPH × 4 h = <b>52,000 L</b>, and less on medium or bad borewell days</li>
+    <li><b>Raw water in its 4 hours:</b> about <b>52,000 L</b> on a good borewell day, and less on medium or bad days. How much SOJ gets depends on how much raw water the borewell has supplied, and is capped by its drawing rate: 7,000 LPH through the WTP or 13,000 LPH through the bypass. Whenever that is not enough, SOJ ends up ordering tankers.</li>
   </ul>
   <div class="callout warn"><p>Even on a <b>good</b> borewell day with <b>average</b> PMC, SOJ gets 65,000 + 52,000 = 1,17,000 L, which is <b>3,000 L short</b>. Any bad news makes the gap bigger.</p></div>
   <h3>SOJ tanker needs (1 tanker = 10,000 L, rounded up)</h3>
   <div class="tbl"><table>
-    <thead><tr><th>PMC to SOJ</th><th>Good borewell (draws 52,000)</th><th>Medium (draws ~39,000)*</th><th>Bad (draws ~26,000)*</th></tr></thead>
+    <thead><tr><th>PMC to SOJ</th><th>Good borewell (draws 52,000)</th><th>Medium (draws 39,000)</th><th>Bad (draws 26,000)</th></tr></thead>
     <tbody>
-      <tr><th>Zero (weekly cut)</th><td data-label="Good borewell (draws 52,000)">68,000 L short = <b>7 tankers</b></td><td data-label="Medium (draws ~39,000)*">81,000 L = <b>9 tankers</b></td><td data-label="Bad (draws ~26,000)*">94,000 L = <b>10 tankers</b></td></tr>
-      <tr><th>Average (65,000 L)</th><td data-label="Good borewell (draws 52,000)">3,000 L = <b>1 tanker</b></td><td data-label="Medium (draws ~39,000)*">16,000 L = <b>2 tankers</b></td><td data-label="Bad (draws ~26,000)*">29,000 L = <b>3 tankers</b></td></tr>
-      <tr><th>Sufficient (1,20,000 L+)</th><td data-label="Good borewell (draws 52,000)">No tanker</td><td data-label="Medium (draws ~39,000)*">No tanker</td><td data-label="Bad (draws ~26,000)*">No tanker</td></tr>
+      <tr><th>Zero (weekly cut)</th><td data-label="Good borewell (draws 52,000)">68,000 L short = <b>7 tankers</b></td><td data-label="Medium (draws 39,000)">81,000 L = <b>9 tankers</b></td><td data-label="Bad (draws 26,000)">94,000 L = <b>10 tankers</b></td></tr>
+      <tr><th>Average (65,000 L)</th><td data-label="Good borewell (draws 52,000)">3,000 L = <b>1 tanker</b></td><td data-label="Medium (draws 39,000)">16,000 L = <b>2 tankers</b></td><td data-label="Bad (draws 26,000)">29,000 L = <b>3 tankers</b></td></tr>
+      <tr><th>Sufficient (1,20,000 L+)</th><td data-label="Good borewell (draws 52,000)">No tanker</td><td data-label="Medium (draws 39,000)">No tanker</td><td data-label="Bad (draws 26,000)">No tanker</td></tr>
     </tbody>
   </table></div>
-  <p class="note">* These two draw figures are assumptions. See <a href="#open">section 08</a>. <span class="check">To confirm</span></p>
+  <p class="note"><b>Draws:</b> SOJ draws about 52,000 L on a good borewell day, 39,000 L on a medium day (75% of a good day) and 26,000 L on a bad day (50%). These are actual figures, not estimates.</p>
+  <p class="note"><b>PMC levels:</b> each row applies to all three societies on the same day. On a weekly cut day, PMC supply is zero for everyone.</p>
+  <p class="note"><b>Daily count:</b> the table compares each day's inflow with that day's use. Usage peaks in the morning and evening but runs all day and never drops to zero, so there is no idle window for the tanks to refill.</p>
   <div class="grid">
     <div class="f"><h3>What this means</h3><ul class="d">
       <li><b>SOJ orders tankers every day its PMC supply is below sufficient</b>, and SOJ almost never gets sufficient PMC.</li>
@@ -328,17 +330,6 @@ nav.jump a.home{color:var(--accent);border-color:var(--accent)}
       <tr><th>Raw water draw time</th><td data-label="TT">4 h/day</td><td data-label="SV">4 h/day</td><td data-label="SOJ">4 h/day</td><td data-label="Shared">Time-shared</td></tr>
     </tbody>
   </table></div>
-</section>
-
-<section id="open">
-  <h2><span class="n">08</span>Assumptions and open points to confirm</h2>
-  <ol class="steps">
-    <li><b>SOJ's draw on medium and bad borewell days:</b> assumed at 39,000 L and 26,000 L (75% and 50% of the full 52,000 L). These drive the medium and bad tanker counts. <span class="check">Assumption</span></li>
-    <li><b>SOJ's treatment capacity vs. its draw:</b> the SOJ WTP treats only 7,000 LPH, or 28,000 L in 4 hours. If SOJ draws 52,000 L, about 24,000 L reaches the treated tank <b>untreated</b>. That doesn't change tanker counts, but it affects water quality. <span class="check">To confirm</span></li>
-    <li><b>Borewell operation:</b> described as both "runs 24×7" and "stopped when the raw and fire tanks are full." Is the stop manual or automatic? <span class="check">To confirm</span></li>
-    <li><b>Daily balance only:</b> the tanker table counts each day's inflow against consumption and ignores how full the tanks are at the start of the day. In reality, stored water explains why TT and SV ride out the weekly PMC cut and SOJ doesn't. <span class="check">Simplification</span></li>
-    <li><b>PMC levels:</b> the table assumes the PMC level (zero, average, sufficient) applies to all three societies on the same day. <span class="check">Assumption</span></li>
-  </ol>
 </section>
 
 </main>
