@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Greensville Water System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: full-width reading page, sticky jump bar of section chips, the system diagram in its own scrolling frame, then sources, tanks and each society grouped into cards and tables (same system as the SOP pages) */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#5b6675; --line:#dde2e8;
+  --accent:#2b4f7a; --accent-soft:#e6edf5;
+  --ok:#1d7a4c; --ok-bg:#e3f3ea; --warn:#9a6200; --warn-bg:#fbf0d9; --bad:#b3261e; --bad-bg:#fbe5e3;
+  --font-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --font-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#11161d; --surface:#18202a; --fg:#e5e9ee; --muted:#9aa5b3; --line:#2a3542;
+  --accent:#8fb3dc; --accent-soft:#1f2c3b;
+  --ok:#6cc596; --ok-bg:#16301f; --warn:#e5b45c; --warn-bg:#33280f; --bad:#f08a82; --bad-bg:#3a1a18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161d; --surface:#18202a; --fg:#e5e9ee; --muted:#9aa5b3; --line:#2a3542;
+  --accent:#8fb3dc; --accent-soft:#1f2c3b;
+  --ok:#6cc596; --ok-bg:#16301f; --warn:#e5b45c; --warn-bg:#33280f; --bad:#f08a82; --bad-bg:#3a1a18; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:900px){.pad{padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}}
+header.top{padding-block:28px 18px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0}
+h1{font-size:clamp(1.6rem,3.5vw,2.2rem);letter-spacing:-.01em}
+h2{font-size:1.15rem;display:flex;align-items:baseline;gap:10px}
+h2 .n{font-size:.8rem;color:var(--accent);letter-spacing:.06em}
+h3{font-size:.95rem}
+.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600}
+.sub{color:var(--muted);margin:6px 0 0;max-width:80ch}
+nav.jump{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-block:1px solid var(--line)}
+nav.jump ul{list-style:none;margin:0;padding-block:10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+@media (min-width:900px){nav.jump ul{flex-wrap:wrap;overflow:visible}}
+nav.jump a{display:block;white-space:nowrap;text-decoration:none;color:var(--fg);font-size:.85rem;font-weight:600;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+nav.jump a:hover,nav.jump a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+main{padding-block:26px 56px;display:flex;flex-direction:column;gap:38px}
+section{display:flex;flex-direction:column;gap:12px;min-width:0}
+.note{color:var(--muted);font-size:.88rem;margin:0;max-width:90ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:10px}
+.f{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.f p{margin:0;font-size:.9rem}
+.f .meta{color:var(--muted);font-size:.8rem}
+.f.stat b{font-family:var(--font-display);font-size:1.15rem}
+ul.d{margin:0;padding-left:18px;font-size:.92rem;display:flex;flex-direction:column;gap:7px}
+.ref{display:inline-block;margin-left:4px;padding:0 7px;border-radius:999px;font-size:.74rem;font-weight:700;white-space:nowrap;color:var(--accent);background:var(--accent-soft);vertical-align:1px}
+.ref.own{color:var(--muted);background:var(--bg);border:1px dashed var(--line)}
+.check{display:inline-block;margin-left:4px;padding:0 7px;border-radius:999px;font-size:.74rem;font-weight:700;white-space:nowrap;color:var(--warn);background:var(--warn-bg);vertical-align:1px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:.9rem}
+thead th{background:var(--accent-soft);font-family:var(--font-display);font-weight:700;font-size:.85rem;white-space:nowrap}
+tbody th{font-weight:600;min-width:140px}
+tr:last-child td,tr:last-child th{border-bottom:0}
+.tbl tbody th,.tbl thead th:first-child{position:sticky;left:0;z-index:1;background:var(--surface);box-shadow:1px 0 0 var(--line)}
+.tbl thead th:first-child{background:var(--accent-soft)}
+.callout{border:1px solid var(--line);border-left-width:4px;border-radius:6px;padding:10px 14px;background:var(--surface);font-size:.9rem;max-width:100ch}
+.callout.bad{border-left-color:var(--bad)} .callout.warn{border-left-color:var(--warn)} .callout.info{border-left-color:var(--accent)}
+.callout p{margin:0} .callout p+p{margin-top:6px}
+ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;max-width:100ch}
+a{color:var(--accent)}
+a.pdf{display:inline-block;font-weight:700;text-decoration:none;padding:6px 14px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);background:var(--surface)}
+a.pdf:hover,a.pdf:focus-visible{background:var(--accent-soft);outline:none}
+/* Diagram: the SVG has its own white background, so it stays readable in dark mode; on narrow screens it scrolls inside its frame */
+.diagram{overflow:auto;border:1px solid var(--line);border-radius:8px;background:#fff;max-height:85vh}
+.diagram img{display:block;width:100%;min-width:760px;height:auto}
+@media print{.diagram{max-height:none;overflow:visible}.diagram img{min-width:0}}
+@media (max-width:700px){
+  body{font-size:14px}
+  th,td{padding:6px 8px;font-size:.82rem}
+}
+/* Phones: every table row becomes a card; each cell shows its column name from data-label. Desktop and print keep the table layout. */
+@media screen and (max-width:640px){
+  header.top{padding-block:20px 14px}
+  main{padding-block:20px 40px;gap:30px}
+  .tbl{overflow:visible;border:0;border-radius:0;background:none}
+  .tbl table,.tbl tbody,.tbl tr,.tbl th,.tbl td{display:block;width:auto;min-width:0}
+  .tbl table{min-width:0}
+  .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tbl tbody{display:flex;flex-direction:column;gap:8px}
+  .tbl tr{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .tbl tbody th{position:static;box-shadow:none;background:none;min-width:0;padding:0 0 6px;margin-bottom:4px;border-bottom:1px solid var(--line);font-family:var(--font-display);font-size:.95rem}
+  .tbl td{border:0;padding:5px 0;font-size:.9rem;text-align:left;white-space:normal}
+  .tbl td:empty{display:none}
+  .tbl td[data-label]::before{content:attr(data-label);display:block;margin-bottom:2px;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+}
+@media print{nav.jump{display:none}}
+/* Below 900px the jump bar becomes a "Sections" menu (checkbox toggle, no scrollbar); desktop keeps the chips. */
+.nav-toggle{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.nav-btn{display:none}
+@media (max-width:899px){
+  nav.jump{padding-block:8px}
+  .nav-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font-family:var(--font-display);font-weight:700;font-size:.95rem;cursor:pointer;user-select:none}
+  .nav-btn::after{content:"\2630";font-size:1.15rem;line-height:1}
+  .nav-toggle:checked + .nav-btn::after{content:"\2715"}
+  .nav-toggle:focus-visible + .nav-btn{outline:2px solid var(--accent);outline-offset:2px}
+  nav.jump ul{display:none;flex-direction:column;flex-wrap:nowrap;gap:2px;padding:6px 0 2px;overflow-x:hidden;overflow-y:auto;max-height:calc(100vh - 120px)}
+  .nav-toggle:checked ~ ul{display:flex}
+  nav.jump a{border:0;border-radius:6px;background:none;padding:10px 12px;font-size:.95rem;white-space:normal}
+  nav.jump a:hover,nav.jump a:focus-visible{background:var(--accent-soft)}
+}
+/* First menu item: back to the documents index */
+nav.jump a.home{color:var(--accent);border-color:var(--accent)}
+@media (max-width:899px){nav.jump a.home{border:0;border-bottom:1px solid var(--line);border-radius:0}}
+</style>
+<body>
+
+<header class="top pad">
+  <div class="eyebrow">Greensville premises · TT, SV and SOJ · Kharadi, Pune</div>
+  <h1>Greensville water system explained</h1>
+  <p class="sub">How water reaches the flats of the three societies that share the Greensville premises (TT, SV and SOJ): where it comes from, how it is treated and stored, how the shared raw water is divided, and why SOJ has to order tankers when TT and SV almost never do.</p>
+  <p class="sub">December 2026 · All volumes are in litres (L). 1 lakh = 1,00,000 L.</p>
+  <p class="sub"><a class="pdf" href="2026-12-gv-water.svg" target="_blank" rel="noopener">Open the full system diagram ↗</a></p>
+</header>
+
+<nav class="jump pad" aria-label="Sections">
+  <input type="checkbox" id="nav-toggle" class="nav-toggle"><label for="nav-toggle" class="nav-btn">Sections</label>
+  <ul onclick="if(event.target.closest('a'))document.getElementById('nav-toggle').checked=false">
+    <li><a class="home" href="index.html">← All documents</a></li>
+    <li><a href="#diagram">Diagram</a></li>
+    <li><a href="#picture">Big picture</a></li>
+    <li><a href="#sources">Water sources</a></li>
+    <li><a href="#core">Shared core</a></li>
+    <li><a href="#societies">Each society</a></li>
+    <li><a href="#day">A typical day</a></li>
+    <li><a href="#tankers">Why SOJ orders tankers</a></li>
+    <li><a href="#reference">Quick reference</a></li>
+    <li><a href="#open">Open points</a></li>
+  </ul>
+</nav>
+
+<main class="pad">
+
+<section id="diagram">
+  <h2><span class="n">00</span>System diagram</h2>
+  <p class="note">The complete layout of sources, tanks, plants and pumps. On a small screen, scroll inside the frame or open the diagram in a new tab.</p>
+  <div class="diagram"><a href="2026-12-gv-water.svg" target="_blank" rel="noopener"><img src="2026-12-gv-water.svg" alt="Diagram of the Greensville water system: borewell, PMC lines and tankers feeding the shared raw water tank, the TT + SV fire tanks, each society's treatment plant, treated underground tank, lifting pump and overhead tanks." width="1520" height="1885" loading="lazy"></a></div>
+</section>
+
+<section id="picture">
+  <h2><span class="n">01</span>The big picture</h2>
+  <div class="grid">
+    <div class="f stat"><span class="meta">Flats on the premises</span><b>673</b><p>Across three housing societies: TT, SV and SOJ.</p></div>
+    <div class="f stat"><span class="meta">Combined daily consumption</span><b>3,80,000 L</b><p>TT 1,40,000 L, SV 1,20,000 L and SOJ 1,20,000 L.</p></div>
+    <div class="f stat"><span class="meta">Shared borewell output</span><b>2 to 4 lakh L a day</b><p>About 4 lakh on a good day, 3 lakh on a medium day and 2 lakh on a bad day.</p></div>
+    <div class="f stat"><span class="meta">SOJ tankers on a PMC cut day</span><b>7 to 10 tankers</b><p>PMC supply is generally cut about once a week. See <a href="#tankers">section 06</a>.</p></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Society</th><th>Flats</th><th>Daily consumption</th></tr></thead>
+    <tbody>
+      <tr><th>TT</th><td data-label="Flats">248</td><td data-label="Daily consumption">1,40,000 L</td></tr>
+      <tr><th>SV</th><td data-label="Flats">185</td><td data-label="Daily consumption">1,20,000 L</td></tr>
+      <tr><th>SOJ</th><td data-label="Flats">240</td><td data-label="Daily consumption">1,20,000 L</td></tr>
+      <tr><th>Total</th><td data-label="Flats"><b>673</b></td><td data-label="Daily consumption"><b>3,80,000 L</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Water reaches the flats in three stages:</p>
+  <ol class="steps">
+    <li><b>Source:</b> water enters the premises from the borewell, PMC lines or tankers.</li>
+    <li><b>Treatment and storage:</b> raw water is cleaned and stored underground (UG).</li>
+    <li><b>Delivery:</b> pumps lift the treated water to tanks on top of each building, and gravity carries it to the flats.</li>
+  </ol>
+  <div class="callout info"><p>The three societies <b>share the source</b> (the borewell and the raw water tank). From treatment onward, <b>each society runs its own system</b>.</p></div>
+</section>
+
+<section id="sources">
+  <h2><span class="n">02</span>Where the water comes from</h2>
+  <p class="note">There are three sources, and they don't all go to the same place.</p>
+  <div class="grid">
+    <div class="f"><h3>On-premises borewell (shared)</h3><ul class="d">
+      <li>It is the <b>only source of raw (untreated) water</b>.</li>
+      <li>It runs 24×7. Output depends on the day:<ul class="d">
+        <li><b>Good day:</b> about 4,00,000 L</li>
+        <li><b>Medium day:</b> about 3,00,000 L. This already puts all three societies under pressure.</li>
+        <li><b>Bad day:</b> about 2,00,000 L</li>
+      </ul></li>
+      <li>Everything the borewell produces goes into the <b>shared raw water tank</b> first.</li>
+    </ul></div>
+    <div class="f"><h3>PMC (municipal) supply (each society separately)</h3><ul class="d">
+      <li>PMC water is already treated, so it <b>goes straight into each society's treated UG tank</b> and skips the plants.</li>
+      <li>Average daily supply:<ul class="d">
+        <li><b>TT:</b> 90,000 L</li>
+        <li><b>SV:</b> 1,20,000 L, through <b>two separate PMC lines</b></li>
+        <li><b>SOJ:</b> 65,000 L</li>
+      </ul></li>
+      <li>PMC supply is <b>generally cut about once a week</b>, and on those days no society gets any.</li>
+    </ul></div>
+    <div class="f"><h3>Tankers (SOJ only)</h3><ul class="d">
+      <li>Ordered <b>only by SOJ</b>, and only when there is a shortfall.</li>
+      <li>They fill two places:<ul class="d">
+        <li><b>SOJ's treated UG tank</b>, in a severe water deficit</li>
+        <li><b>SOJ's fire tanks</b>, on demand</li>
+      </ul></li>
+      <li>One tanker holds 10,000 L.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="core">
+  <h2><span class="n">03</span>The shared core: raw water tank and TT + SV fire tanks</h2>
+  <p class="note">The heart of the shared system is the <b>raw water tank (2,50,000 L)</b> near the borewell, which all three societies use. The <b>TT + SV fire tanks (2 × 2,50,000 L = 5,00,000 L)</b> sit right next to it.</p>
+  <div class="grid">
+    <div class="f"><h3>How the raw tank and fire tanks connect</h3><ul class="d">
+      <li>The raw tank and the fire tanks share a common wall with an <b>opening at the top</b>.</li>
+      <li>When the raw tank is full, extra borewell water <b>spills over the wall into the fire tanks</b>. That's how the fire tanks stay topped up.</li>
+      <li>When both the raw tank and the fire tanks are full, the borewell is stopped.</li>
+      <li>Fire-tank water is <b>never used for daily needs</b>. Its level is kept constant as a fire reserve.</li>
+    </ul></div>
+    <div class="f"><h3>How the raw water is shared: by time, not by volume</h3><ul class="d">
+      <li>Each society gets <b>two 2-hour turns a day, 4 hours in total</b>, to draw raw water.</li>
+      <li>How much a society gets in those 4 hours depends on <b>the capacity of its own drawing pumps</b>.</li>
+      <li>No society draws outside its turns or takes another's share.</li>
+      <li><b>The one exception:</b> when TT or SV get enough PMC water that they don't need their turn, SOJ can use the spare raw water.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="societies">
+  <h2><span class="n">04</span>Each society's own system</h2>
+  <p class="note">Every society has the same chain. What differs is the size of each part.</p>
+  <div class="callout info"><p><b>Raw water → its own treatment plant → treated UG tank ← PMC supply</b></p><p><b>Treated UG tank → lifting pump → overhead tanks (OHTs) → flats</b></p></div>
+  <div class="grid">
+    <div class="f"><h3>TT (248 flats): RO plant, biggest storage</h3><ul class="d">
+      <li><b>Treatment:</b> RO plant, 24,000 LPH. It <b>discards 30%</b> of the raw water as reject.</li>
+      <li><b>Treated UG tank:</b> 2,50,000 L, the largest of the three</li>
+      <li><b>PMC:</b> 90,000 L/day avg</li>
+      <li><b>Overhead tanks:</b> 3 tanks, each 25,000 L domestic + 15,000 L fire</li>
+      <li><b>Daily consumption:</b> 1,40,000 L</li>
+    </ul><p class="meta">TT's big UG tank is its safety net. It can <b>last about 2 days without PMC water</b> on its borewell share and storage alone.</p></div>
+    <div class="f"><h3>SV (185 flats): two PMC lines</h3><ul class="d">
+      <li><b>Treatment:</b> WTP, 9,000 LPH</li>
+      <li><b>Raw-to-treated bypass:</b> 33,000 LPH. Untreated water goes straight to the treated tank, used only when the raw water level is too low for the WTP.</li>
+      <li><b>Treated UG tank:</b> 1,20,000 L</li>
+      <li><b>PMC:</b> 1,20,000 L/day avg through <b>2 lines</b>, which equals SV's full daily consumption</li>
+      <li><b>Overhead tanks:</b> 3 tanks × 60,000 L, all domestic with no fire portion</li>
+      <li><b>Daily consumption:</b> 1,20,000 L</li>
+    </ul><p class="meta">SV's strength is PMC. On an average day, PMC alone meets its entire demand.</p></div>
+    <div class="f"><h3>SOJ (240 flats): the weak link</h3><ul class="d">
+      <li><b>Treatment:</b> WTP, 7,000 LPH, the smallest plant</li>
+      <li><b>Raw-to-treated bypass:</b> 13,000 LPH, used only when the raw water level is too low for the WTP. The WTP and the bypass never run together.</li>
+      <li><b>Treated UG tank:</b> 1,20,000 L</li>
+      <li><b>PMC:</b> 65,000 L/day avg, only about half of what SOJ needs</li>
+      <li><b>Overhead tanks:</b> 4 tanks, each 15,000 L domestic + 15,000 L fire</li>
+      <li><b>Fire tanks:</b> own separate fire tanks, 2 × 2,50,000 L, filled by tanker on demand</li>
+      <li><b>Tanker backup:</b> into the treated UG tank during severe deficits</li>
+      <li><b>Daily consumption:</b> 1,20,000 L</li>
+    </ul></div>
+    <div class="f"><h3>About the overhead tanks</h3><ul class="d">
+      <li>The <b>fire portion of the overhead tanks is never touched for daily use</b>. It stays reserved for firefighting.</li>
+      <li><b>Domestic</b> overhead storage: TT 75,000 L, SV 1,80,000 L, SOJ 60,000 L.</li>
+      <li>TT and SOJ use more water in a day than their domestic overhead tanks hold, so their lifting pumps have to <b>refill those tanks about twice a day</b>. SV's overhead tanks hold more than a full day's use.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="day">
+  <h2><span class="n">05</span>How a typical day works</h2>
+  <ol class="steps">
+    <li>The <b>borewell</b> pumps raw water into the shared <b>raw water tank</b> all day. Any overflow tops up the TT + SV fire tanks.</li>
+    <li>Each society takes its <b>two 2-hour turns</b> and draws raw water through its plant (TT's RO, SV's WTP, SOJ's WTP). If the raw level is too low for the WTP, SV or SOJ switch to their bypass.</li>
+    <li><b>PMC water</b> flows directly into each treated UG tank whenever it is supplied.</li>
+    <li>Each society's <b>lifting pump</b> moves treated water from the UG tank up to its overhead tanks, and gravity feeds the flats.</li>
+    <li>If SOJ's treated tank is still short, <b>SOJ orders tankers</b>.</li>
+  </ol>
+</section>
+
+<section id="tankers">
+  <h2><span class="n">06</span>Why SOJ orders tankers and TT and SV almost never do</h2>
+  <h3>The core problem</h3>
+  <p class="note">SOJ needs 1,20,000 L a day but has only two regular sources:</p>
+  <ul class="d">
+    <li><b>PMC:</b> about 65,000 L on an average day, and zero during the weekly cut</li>
+    <li><b>Raw water in its 4 hours:</b> at most 13,000 LPH × 4 h = <b>52,000 L</b>, and less on medium or bad borewell days</li>
+  </ul>
+  <div class="callout warn"><p>Even on a <b>good</b> borewell day with <b>average</b> PMC, SOJ gets 65,000 + 52,000 = 1,17,000 L, which is <b>3,000 L short</b>. Any bad news makes the gap bigger.</p></div>
+  <h3>SOJ tanker needs (1 tanker = 10,000 L, rounded up)</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>PMC to SOJ</th><th>Good borewell (draws 52,000)</th><th>Medium (draws ~39,000)*</th><th>Bad (draws ~26,000)*</th></tr></thead>
+    <tbody>
+      <tr><th>Zero (weekly cut)</th><td data-label="Good borewell (draws 52,000)">68,000 L short = <b>7 tankers</b></td><td data-label="Medium (draws ~39,000)*">81,000 L = <b>9 tankers</b></td><td data-label="Bad (draws ~26,000)*">94,000 L = <b>10 tankers</b></td></tr>
+      <tr><th>Average (65,000 L)</th><td data-label="Good borewell (draws 52,000)">3,000 L = <b>1 tanker</b></td><td data-label="Medium (draws ~39,000)*">16,000 L = <b>2 tankers</b></td><td data-label="Bad (draws ~26,000)*">29,000 L = <b>3 tankers</b></td></tr>
+      <tr><th>Sufficient (1,20,000 L+)</th><td data-label="Good borewell (draws 52,000)">No tanker</td><td data-label="Medium (draws ~39,000)*">No tanker</td><td data-label="Bad (draws ~26,000)*">No tanker</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">* These two draw figures are assumptions. See <a href="#open">section 08</a>. <span class="check">To confirm</span></p>
+  <div class="grid">
+    <div class="f"><h3>What this means</h3><ul class="d">
+      <li><b>SOJ orders tankers every day its PMC supply is below sufficient</b>, and SOJ almost never gets sufficient PMC.</li>
+      <li>The <b>weekly PMC cut</b> is the worst day: <b>7–10 tankers</b>.</li>
+      <li><b>The worse the borewell day, the more tankers SOJ needs.</b></li>
+      <li>SOJ would avoid tankers only if its PMC supply reached about <b>68,000 L</b> (good borewell day), <b>81,000 L</b> (medium) or <b>94,000 L</b> (bad).</li>
+    </ul></div>
+    <div class="f"><h3>Why TT and SV get through</h3><ul class="d">
+      <li><b>TT:</b> its 2,50,000 L UG tank is a two-day buffer, so a weekly PMC cut doesn't push TT into tankers.</li>
+      <li><b>SV:</b> two PMC lines bring in, on average, all the water SV uses. Its tank stays full on normal days and carries it through the weekly cut.</li>
+      <li><b>SOJ:</b> it has the smallest plant and the least PMC water, and its treated tank is no bigger than SV's. It has no buffer to fall back on.</li>
+    </ul></div>
+  </div>
+  <div class="callout bad"><p><b>In one sentence:</b> a weekly PMC cut is manageable for TT and SV, but not for SOJ, which depends on tankers whenever PMC falls short.</p></div>
+</section>
+
+<section id="reference">
+  <h2><span class="n">07</span>Quick reference: all capacities</h2>
+  <p class="note">Volumes in litres unless stated.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Component</th><th>TT</th><th>SV</th><th>SOJ</th><th>Shared</th></tr></thead>
+    <tbody>
+      <tr><th>Daily consumption</th><td data-label="TT">1,40,000</td><td data-label="SV">1,20,000</td><td data-label="SOJ">1,20,000</td><td data-label="Shared"></td></tr>
+      <tr><th>PMC (daily avg)</th><td data-label="TT">90,000</td><td data-label="SV">1,20,000 (2 lines)</td><td data-label="SOJ">65,000</td><td data-label="Shared"></td></tr>
+      <tr><th>Treatment plant</th><td data-label="TT">RO 24,000 LPH (30% reject)</td><td data-label="SV">WTP 9,000 LPH</td><td data-label="SOJ">WTP 7,000 LPH</td><td data-label="Shared"></td></tr>
+      <tr><th>Raw bypass</th><td data-label="TT">—</td><td data-label="SV">33,000 LPH</td><td data-label="SOJ">13,000 LPH</td><td data-label="Shared"></td></tr>
+      <tr><th>Treated UG tank</th><td data-label="TT">2,50,000</td><td data-label="SV">1,20,000</td><td data-label="SOJ">1,20,000</td><td data-label="Shared"></td></tr>
+      <tr><th>Overhead tanks</th><td data-label="TT">3 × (25,000 dom + 15,000 fire)</td><td data-label="SV">3 × 60,000 dom</td><td data-label="SOJ">4 × (15,000 dom + 15,000 fire)</td><td data-label="Shared"></td></tr>
+      <tr><th>Fire tanks</th><td data-label="TT">Shared with SV</td><td data-label="SV">Shared with TT</td><td data-label="SOJ">2 × 2,50,000 (own)</td><td data-label="Shared">TT + SV: 2 × 2,50,000</td></tr>
+      <tr><th>Raw water tank</th><td data-label="TT"></td><td data-label="SV"></td><td data-label="SOJ"></td><td data-label="Shared">2,50,000 (all three)</td></tr>
+      <tr><th>Borewell output</th><td data-label="TT"></td><td data-label="SV"></td><td data-label="SOJ"></td><td data-label="Shared">2L / 3L / 4L per day (bad / medium / good)</td></tr>
+      <tr><th>Raw water draw time</th><td data-label="TT">4 h/day</td><td data-label="SV">4 h/day</td><td data-label="SOJ">4 h/day</td><td data-label="Shared">Time-shared</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="open">
+  <h2><span class="n">08</span>Assumptions and open points to confirm</h2>
+  <ol class="steps">
+    <li><b>SOJ's draw on medium and bad borewell days:</b> assumed at 39,000 L and 26,000 L (75% and 50% of the full 52,000 L). These drive the medium and bad tanker counts. <span class="check">Assumption</span></li>
+    <li><b>SOJ's treatment capacity vs. its draw:</b> the SOJ WTP treats only 7,000 LPH, or 28,000 L in 4 hours. If SOJ draws 52,000 L, about 24,000 L reaches the treated tank <b>untreated</b>. That doesn't change tanker counts, but it affects water quality. <span class="check">To confirm</span></li>
+    <li><b>Borewell operation:</b> described as both "runs 24×7" and "stopped when the raw and fire tanks are full." Is the stop manual or automatic? <span class="check">To confirm</span></li>
+    <li><b>Daily balance only:</b> the tanker table counts each day's inflow against consumption and ignores how full the tanks are at the start of the day. In reality, stored water explains why TT and SV ride out the weekly PMC cut and SOJ doesn't. <span class="check">Simplification</span></li>
+    <li><b>PMC levels:</b> the table assumes the PMC level (zero, average, sufficient) applies to all three societies on the same day. <span class="check">Assumption</span></li>
+  </ol>
+</section>
+
+</main>
+</body>
+</html>

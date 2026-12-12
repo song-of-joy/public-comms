@@ -194,7 +194,7 @@
 <text x="330" y="872" text-anchor="end" font-size="12" fill="#333">P = pump</text>
 <rect x="44" y="1008" width="50" height="16" fill="#F9DEDA" stroke="#C0392B" stroke-dasharray="4 3"/>
 <text x="106" y="1020" text-anchor="start" font-size="12" fill="#333">OHT fire reserve – never used for domestic</text>
-<text x="1500" y="1871" text-anchor="end" font-size="11" fill="#999">Draft v13 – for review</text>
+
 <line x1="30" y1="1065" x2="1490" y2="1065" stroke="#ccc" stroke-width="1"/>
 <text x="30" y="1095" text-anchor="start" font-size="18" fill="#222" font-weight="bold">When does SOJ order tankers? – Daily water balance (SOJ consumption 1,20,000 L / day)</text>
 <text x="30" y="1117" text-anchor="start" font-size="12" fill="#555">Basis: PMC level applies to all 3 societies on the same day · each society gets 4 h of raw-water draw per day (2 turns × 2 h), limited by its own drawing pumps · tank levels at start of day not counted.</text>
